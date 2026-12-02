@@ -253,29 +253,6 @@ body {
 .yarn:hover { transform: scale(1.08); }
 .yarn.active { border-color: var(--cream); transform: scale(1.12); }
 
-/* yarn palette */
-.palette {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
-}
-.yarn {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 3px solid transparent;
-  cursor: pointer;
-  position: relative;
-  background-image: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.55), transparent 45%),
-                    repeating-radial-gradient(circle at 50% 50%, rgba(0,0,0,0.12) 0 2px, transparent 2px 5px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-  transition: transform 0.12s ease, border-color 0.15s ease;
-}
-.yarn:hover { transform: scale(1.08); }
-.yarn.active { border-color: var(--cream); transform: scale(1.12); }
-
 .game-controls {
   display: flex;
   align-items: center;
@@ -396,25 +373,4 @@ body {
 }
 .no-btn:hover { border-color: var(--red); color: #ff9b8f; }
 .love-msg {
-  margin-top: 14px;
-  font-size: 1rem;
-  color: var(--gold);
-  animation: pop 0.5s ease both;
-}
-@keyframes pop {
-  from { opacity: 0; transform: scale(0.92); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-.foot {
-  margin-top: 22px;
-  font-size: 0.76rem;
-  color: rgba(243, 233, 210, 0.5);
-}
-.foot strong { color: var(--gold); }
-
-@media (max-width: 480px) {
-  .title { font-size: 2rem; }
-  .cabin { padding: 32px 16px 22px; }
-  .board { width: 260px; }
-}
+  
