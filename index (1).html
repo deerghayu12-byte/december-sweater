@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>December 3rd · A Sweater, Just for You</title>
+  <meta name="description" content="A cozy December 3rd cabin: memorize and knit a digital sweater, then accept it." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="embers" id="embers" aria-hidden="true"></div>
+  <div class="hearth" aria-hidden="true"></div>
+
+  <!-- background music toggle -->
+  <button id="musicBtn" class="music-btn" aria-label="Toggle cozy music" title="Cozy fireplace music 🔥">🔇<span>music</span></button>
+
+  <main class="cabin">
+    <p class="date">December 3rd</p>
+    <h1 class="title">A Sweater,<br /><span class="accent">Just for You</span></h1>
+    <p class="subtitle">Memorize the pattern, then knit it from memory by the fire. When it's done… I have something to ask. 🔥</p>
+    <p class="lyric">💭 “I still remember, third of December, me in your sweater.”</p>
+
+    <div class="game-wrap">
+      <div class="top-row">
+        <div class="difficulty" id="difficulty">
+          <span class="label">Hardness</span>
+          <button class="diff-btn" data-diff="easy">Easy</button>
+          <button class="diff-btn active" data-diff="medium">Medium</button>
+          <button class="diff-btn" data-diff="hard">Hard</button>
+        </div>
+        <div id="memoTimer" class="memo-timer"></div>
+      </div>
+
+      <p class="status" id="status">Memorize the pattern…</p>
+
+      <div class="play-area">
+        <div class="goal-box">
+          <span class="label">The Pattern</span>
+          <div class="goal-stage">
+            <svg id="goal" class="sweater-svg goal" viewBox="0 0 300 340" aria-label="Goal pattern"></svg>
+            <div id="goalCover" class="goal-cover" hidden>🧶?<br /><small>hidden</small></div>
+          </div>
+        </div>
+        <svg id="board" class="sweater-svg board" viewBox="0 0 300 340" aria-label="Knitting board"></svg>
+      </div>
+
+      <div class="palette" id="palette" aria-label="Yarn colors"></div>
+
+      <div class="game-controls">
+        <button id="peekBtn" class="accept-btn ghost">👀 Peek</button>
+        <button id="submitBtn" class="accept-btn">✅ Submit</button>
+        <button id="newBtn" class="accept-btn ghost">🔁 New</button>
+        <span class="progress" id="progress"></span>
+      </div>
+
+      <!-- Romantic finale -->
+      <div id="propose" class="propose" hidden>
+        <p class="propose-line">🥺 Will you accept my sweater…<br />for all the Decembers to come?</p>
+        <div class="propose-btns">
+          <button id="yesBtn" class="yes-btn">Yes, always 💕</button>
+          <button id="noBtn" class="no-btn">No 💔</button>
+        </div>
+        <p id="loveMsg" class="love-msg" hidden>🧶💕 You said yes. Every December, I'm yours.</p>
+      </div>
+    </div>
+
+    <footer class="foot">
+      Made with warmth for <strong>December 3rd</strong> · A gift you can re-knit infinitely.
+    </footer>
+  </main>
+
+  <!-- Full-screen memorize overlay -->
+  <div id="memoOverlay" class="memo-overlay" hidden>
+    <div class="memo-card">
+      <p class="memo-title">Memorize the sweater! 🧶</p>
+      <svg id="memoSweater" class="sweater-svg memo-sweater" viewBox="0 0 300 340" aria-label="Pattern to memorize"></svg>
+      <p class="memo-count" id="memoCount"></p>
+      <button id="memoStart" class="accept-btn" hidden>Start knitting ➡</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+  <!-- Hidden YouTube player for the "Heather" / December 3rd background song -->
+  <div id="ytHolder" style="position:fixed; bottom:0; left:0; width:2px; height:2px; opacity:0; overflow:hidden; pointer-events:none; z-index:-1;"></div>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a63c70c38956c6af',t:'MTc5NjIzNjYyMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a63c70c38956c6af',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
