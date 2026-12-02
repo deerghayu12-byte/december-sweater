@@ -248,3 +248,220 @@ function toggleYTMute() {
   function paint(rect, idx) { rect.setAttribute("fill", palette[idx].color); }
 
   function matchedCount() {
+    let n = 0;
+    for (let r = 0; r < N; r++)
+      for (let c = 0; c < N; c++)
+        if (grid[r][c] === target[r][c]) n++;
+    return n;
+  }
+
+  function onCell(r, c, rect) {
+    if (done) return;
+    if (grid[r][c] === selected) return;
+    grid[r][c] = selected;
+    paint(rect, selected);
+    progressEl.textContent = `${matchedCount()} / 25 knit`;
+  }
+
+  function coverGoal() { goal.style.display = "none"; goalCover.hidden = false; }
+  function revealGoal() { goal.style.display = ""; goalCover.hidden = true; }
+
+  function closeMemorize() {
+    memoOverlay.hidden = true;
+    clearInterval(memoIv);
+    if (DIFF[diff].memo != null) {
+      coverGoal();
+      statusEl.textContent = "Now knit it from memory!";
+    } else {
+      revealGoal();
+      statusEl.textContent = "Match the pattern on the left.";
+    }
+  }
+
+  function showMemorize() {
+    clearInterval(memoIv);
+    memoSweater.innerHTML = goalMarkup(target);
+    memoTimer.textContent = "";
+    if (DIFF[diff].memo == null) {
+      memoCount.textContent = "";
+      memoStart.hidden = false;
+      memoOverlay.hidden = false;
+      statusEl.textContent = "Study the sweater, then start knitting!";
+    } else {
+      memoStart.hidden = true;
+      memoOverlay.hidden = false;
+      let secs = DIFF[diff].memo;
+      memoCount.textContent = `Hides in ${secs}s`;
+      statusEl.textContent = "Memorize the sweater!";
+      memoIv = setInterval(() => {
+        secs--;
+        if (secs > 0) memoCount.textContent = `Hides in ${secs}s`;
+        else closeMemorize();
+      }, 1000);
+    }
+  }
+
+  function startPuzzle(t) {
+    clearInterval(memoIv);
+    target = t.map((row) => row.slice());
+    grid = Array.from({ length: N }, () => Array(N).fill(UNDYED));
+    done = false;
+    peeksLeft = DIFF[diff].peeks;
+    yesScale = 1;
+    yesBtn.style.transform = "";
+    noBtn.style.position = "";
+    noBtn.style.left = "";
+    noBtn.style.top = "";
+    noBtn.style.zIndex = "";
+    noBtn.textContent = "No 💔";
+    propose.hidden = true;
+    loveMsg.hidden = true;
+    progressEl.textContent = "";
+    goal.innerHTML = goalMarkup(target);
+    revealGoal();
+    buildBoard();
+    buildPalette();
+    updatePeekBtn();
+    showMemorize();
+  }
+
+  function newPuzzle() { startPuzzle(makeTarget(diff)); }
+  function newRandom() { startPuzzle(randomTarget()); }
+
+  function updatePeekBtn() {
+    const disabled = diff === "easy" || peeksLeft <= 0;
+    peekBtn.disabled = disabled;
+    peekBtn.textContent = diff === "easy" ? "👀 Always shown" : `👀 Peek (${peeksLeft})`;
+  }
+
+  function peek() {
+    if (diff === "easy" || peeksLeft <= 0 || done) return;
+    peeksLeft--;
+    updatePeekBtn();
+    revealGoal();
+    statusEl.textContent = "👀 Peek!";
+    setTimeout(() => {
+      if (!done && DIFF[diff].memo != null) {
+        coverGoal();
+        statusEl.textContent = "Now knit it from memory!";
+      }
+    }, 1600);
+  }
+
+  function submit() {
+    if (done) return;
+    const m = matchedCount();
+    const pct = Math.round((m / 25) * 100);
+    if (m === 25) {
+      done = true;
+      clearInterval(memoIv);
+      statusEl.textContent = "🧶 The sweater is complete — and so is my heart.";
+      progressEl.textContent = "25 / 25 · 100%";
+      propose.hidden = false;
+      loveConfetti();
+    } else {
+      progressEl.textContent = `${m} / 25`;
+      let msg;
+      if (pct >= 80) msg = `So close — you're ${pct}% there! Just a few squares off.`;
+      else if (pct >= 50) msg = `You're ${pct}% of the way. Keep knitting!`;
+      else if (pct >= 20) msg = `You're ${pct}% there — ${m} squares right.`;
+      else msg = `Only ${pct}% matched (${m}/25). Give it another go!`;
+      statusEl.textContent = msg;
+    }
+  }
+
+  diffEl.querySelectorAll(".diff-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      diff = b.dataset.diff;
+      diffEl.querySelectorAll(".diff-btn").forEach((x) => x.classList.toggle("active", x === b));
+      newPuzzle();
+    });
+  });
+  peekBtn.addEventListener("click", peek);
+  submitBtn.addEventListener("click", submit);
+  newBtn.addEventListener("click", newPuzzle);
+  randomBtn.addEventListener("click", newRandom);
+  memoStart.addEventListener("click", closeMemorize);
+
+  const noTexts = ["No 💔", "Are you sure? 🥺", "Really? 😏", "Try again 💔", "No take-backs! 😤"];
+  noBtn.addEventListener("click", () => {
+    yesScale *= 1.18;
+    yesBtn.style.transform = `scale(${yesScale})`;
+    const x = Math.random() * (window.innerWidth - 160);
+    const y = Math.random() * (window.innerHeight - 70);
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    noBtn.style.zIndex = 60;
+    noBtn.textContent = noTexts[Math.floor(Math.random() * noTexts.length)];
+  });
+  yesBtn.addEventListener("click", () => {
+    loveMsg.hidden = false;
+    loveConfetti();
+  });
+
+  newPuzzle();
+
+  function loveConfetti() {
+    const colors = ["#c0392b", "#e0a83b", "#ff9d3c", "#f3e9d2", "#2e7d5b"];
+    for (let i = 0; i < 90; i++) {
+      const c = document.createElement("div");
+      c.style.position = "fixed";
+      c.style.zIndex = "50";
+      c.style.width = "9px";
+      c.style.height = "9px";
+      c.style.background = colors[i % colors.length];
+      c.style.left = "50%";
+      c.style.top = "60%";
+      c.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+      c.style.pointerEvents = "none";
+      c.textContent = Math.random() > 0.72 ? "💕" : "";
+      c.style.fontSize = "14px";
+      c.style.display = "flex";
+      c.style.alignItems = "center";
+      c.style.justifyContent = "center";
+      document.body.appendChild(c);
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 140 + Math.random() * 260;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist - 160;
+      c.animate(
+        [
+          { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+          { transform: `translate(${dx}px, ${dy + 360}px) rotate(720deg)`, opacity: 0 },
+        ],
+        { duration: 1400 + Math.random() * 700, easing: "cubic-bezier(.2,.6,.4,1)" }
+      ).onfinish = () => c.remove();
+    }
+  }
+})();
+
+// ---------- music: start on first interaction, toggle via button ----------
+(function musicUI() {
+  const btn = document.getElementById("musicBtn");
+  let started = false, armed = false;
+  function begin() {
+    if (started) return;
+    started = true;
+    startYT();
+    btn.classList.add("on");
+    btn.firstChild.textContent = "🔊";
+    armed = true;
+    setTimeout(() => (armed = false), 400);
+    // offline fallback: if there's no network, YouTube can't load → use generated loop
+    setTimeout(() => { if (!navigator.onLine) Music.startOnGesture(); }, 6000);
+  }
+  btn.addEventListener("click", () => {
+    if (!started) { begin(); return; }
+    if (armed) return; // ignore the toggle on the very first click that started it
+    if (ytFrame) {
+      const muted = toggleYTMute();
+      btn.classList.toggle("on", !muted);
+      btn.firstChild.textContent = muted ? "🔇" : "🔊";
+    } else {
+      Music.toggle();
+    }
+  });
+  const kick = () => { begin(); window.removeEventListener("pointerdown", kick); };
+  window.addEventListener("pointerdown", kick);
+})();
